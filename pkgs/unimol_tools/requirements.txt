@@ -1,0 +1,12 @@
+numpy<2.0.0,>=1.22.4
+pandas
+scikit-learn
+torch
+joblib
+rdkit
+pyyaml
+addict
+numba
+tqdm
+pandarallel==1.6.5
+huggingface-hub

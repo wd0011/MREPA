@@ -1,0 +1,33 @@
+{
+  "task": "qm9",
+  "gpu_id": 0,
+  "data": {
+    "qm9_dir": "data",
+    "geom_source": "data/geom/geom_drugs_1.npy"
+  },
+  "output_dir": "metric_results/my_analysis",
+  "models": [
+    {
+      "name": "geoldm_baseline",
+      "backbone": "geoldm",
+      "variant": "baseline",
+      "conditioning": [],
+      "checkpoint": "models/geoldm/qm9/unconditional/base/generative_model_ema.npy",
+      "args_pickle": "models/geoldm/qm9/unconditional/base/args.pickle"
+    }
+  ],
+  "qm9": {
+    "batch_size": 128,
+    "num_workers": 4,
+    "min_available_memory_gb": 8,
+    "timesteps": [0.1, 0.5, 0.9],
+    "phases": ["alignment", "uncertainty", "probe"],
+    "alignment_metrics": ["cka", "cknna"],
+    "alignment_views": ["row_uniform", "molecule_first"],
+    "keep_features": false
+  },
+  "geom_drugs": {
+    "batch_size": 1,
+    "teacher_batch_size": 8
+  }
+}
